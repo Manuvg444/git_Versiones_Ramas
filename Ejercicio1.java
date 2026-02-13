@@ -12,8 +12,11 @@ public class Ejercicio1 {
             numeros[i] = sc.nextInt();
         }
 
-        // Mostrar números
-        System.out.println("\nNúmeros ingresados:");
+        // Ordenar números de menor a mayor
+        Arrays.sort(numeros);
+
+        // Mostrar números ordenados
+        System.out.println("\nNúmeros ordenados de menor a mayor:");
         for (int n : numeros) {
             System.out.print(n + " ");
         }
