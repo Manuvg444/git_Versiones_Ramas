@@ -45,12 +45,25 @@ public class Ejercicio2 {
 
         System.out.println("Mayores de edad: " + mayores);
         System.out.println("Menores de edad: " + menores);
+        // Versión 4: Rangos
+        int r0_17 = 0, r18_30 = 0, r31_50 = 0, r51 = 0;
 
-        // Versión 5: Ordenar
-        Arrays.sort(edades);
-        System.out.println("Edades ordenadas:");
-        for (int e : edades)
-            System.out.print(e + " ");
+        for (int e : edades) {
+            if (e <= 17)
+                r0_17++;
+            else if (e <= 30)
+                r18_30++;
+            else if (e <= 50)
+                r31_50++;
+            else
+                r51++;
+        }
+
+        System.out.println("\nPersonas por rangos:");
+        System.out.println("0-17: " + r0_17);
+        System.out.println("18-30: " + r18_30);
+        System.out.println("31-50: " + r31_50);
+        System.out.println("51+: " + r51);
 
     }
 }
