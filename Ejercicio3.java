@@ -1,4 +1,3 @@
-public class Ejercicio3 {
 
 import java.util.Arrays;
 
@@ -44,6 +43,13 @@ public class Ejercicio3 {
         double media = suma / numeros.length;
 
         System.out.println("\nMedia de los números: " + media);
+
+        System.out.println("Números por encima de la media:");
+        for (int n : numeros) {
+            if (n > media) {
+                System.out.print(n + " ");
+            }
+        }
 
     }
 }
