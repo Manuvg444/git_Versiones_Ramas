@@ -50,5 +50,22 @@ public class Ejercicio1 {
         System.out.println("Menor: " + menor);
         System.out.println("Positivos: " + positivos);
         System.out.println("Negativos: " + negativos);
+
+        System.out.println("\nFrecuencia de cada número:");
+        boolean[] contado = new boolean[numeros.length];
+
+        for (int i = 0; i < numeros.length; i++) {
+            if (!contado[i]) {
+                int contador = 1;
+                for (int j = i + 1; j < numeros.length; j++) {
+                    if (numeros[i] == numeros[j]) {
+                        contador++;
+                        contado[j] = true;
+                    }
+                }
+                System.out.println(numeros[i] + " aparece " + contador + " veces");
+            }
+        }
+
     }
 }
