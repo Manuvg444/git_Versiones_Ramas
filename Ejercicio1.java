@@ -51,21 +51,32 @@ public class Ejercicio1 {
         System.out.println("Positivos: " + positivos);
         System.out.println("Negativos: " + negativos);
 
-        System.out.println("\nFrecuencia de cada número:");
-        boolean[] contado = new boolean[numeros.length];
+        System.out.print("\nIntroduce un número a eliminar: ");
+        int eliminar = sc.nextInt();
 
-        for (int i = 0; i < numeros.length; i++) {
-            if (!contado[i]) {
-                int contador = 1;
-                for (int j = i + 1; j < numeros.length; j++) {
-                    if (numeros[i] == numeros[j]) {
-                        contador++;
-                        contado[j] = true;
-                    }
-                }
-                System.out.println(numeros[i] + " aparece " + contador + " veces");
+        // Contar cuántos quedan
+        int nuevoTam = 0;
+        for (int n : numeros) {
+            if (n != eliminar)
+                nuevoTam++;
+        }
+
+        // Crear nuevo array sin el número eliminado
+        int[] nuevoArray = new int[nuevoTam];
+        int index = 0;
+
+        for (int n : numeros) {
+            if (n != eliminar) {
+                nuevoArray[index++] = n;
             }
         }
 
+        // Mostrar resultado final
+        System.out.println("Array después de eliminar " + eliminar + ":");
+        for (int n : nuevoArray) {
+            System.out.print(n + " ");
+        }
+
+        System.out.println();
     }
 }
