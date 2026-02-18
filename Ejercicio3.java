@@ -36,33 +36,22 @@ public class Ejercicio3 {
             }
         }
 
-        int countPares = 0, countImpares = 0;
+        System.out.print("\n\nIntroduce un número a buscar: ");
+        int buscado = sc.nextInt();
 
-        for (int n : descendente) {
-            if (n % 2 == 0)
-                countPares++;
-            else
-                countImpares++;
+        int posicion = -1;
+        for (int i = 0; i < descendente.length; i++) {
+            if (descendente[i] == buscado) {
+                posicion = i;
+                break;
+            }
         }
 
-        int[] pares = new int[countPares];
-        int[] impares = new int[countImpares];
-
-        int ip = 0, ii = 0;
-        for (int n : descendente) {
-            if (n % 2 == 0)
-                pares[ip++] = n;
-            else
-                impares[ii++] = n;
+        if (posicion != -1) {
+            System.out.println("El número " + buscado + " está en la posición " + posicion);
+        } else {
+            System.out.println("El número " + buscado + " no existe en el array.");
         }
-
-        System.out.println("\nArray de pares:");
-        for (int n : pares)
-            System.out.print(n + " ");
-
-        System.out.println("\nArray de impares:");
-        for (int n : impares)
-            System.out.print(n + " ");
 
     }
 }
