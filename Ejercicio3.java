@@ -36,20 +36,33 @@ public class Ejercicio3 {
             }
         }
 
-        double suma = 0;
-        for (int n : numeros) {
-            suma += n;
-        }
-        double media = suma / numeros.length;
+        int countPares = 0, countImpares = 0;
 
-        System.out.println("\nMedia de los números: " + media);
-
-        System.out.println("Números por encima de la media:");
-        for (int n : numeros) {
-            if (n > media) {
-                System.out.print(n + " ");
-            }
+        for (int n : descendente) {
+            if (n % 2 == 0)
+                countPares++;
+            else
+                countImpares++;
         }
+
+        int[] pares = new int[countPares];
+        int[] impares = new int[countImpares];
+
+        int ip = 0, ii = 0;
+        for (int n : descendente) {
+            if (n % 2 == 0)
+                pares[ip++] = n;
+            else
+                impares[ii++] = n;
+        }
+
+        System.out.println("\nArray de pares:");
+        for (int n : pares)
+            System.out.print(n + " ");
+
+        System.out.println("\nArray de impares:");
+        for (int n : impares)
+            System.out.print(n + " ");
 
     }
 }
