@@ -46,12 +46,11 @@ public class Ejercicio2 {
         System.out.println("Mayores de edad: " + mayores);
         System.out.println("Menores de edad: " + menores);
 
-        // Versión 4: Media
-        int suma = 0;
+        // Versión 5: Ordenar
+        Arrays.sort(edades);
+        System.out.println("Edades ordenadas:");
         for (int e : edades)
-            suma += e;
-        double media = (double) suma / edades.length;
-        System.out.println("Media de edad: " + media);
+            System.out.print(e + " ");
 
     }
 }
